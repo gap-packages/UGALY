@@ -81,7 +81,7 @@
 #! 1
 #! @EndExampleSession
 
-#!<Package>UGALY</Package> provides the means to generate a library of all generalised universal groups $\mathrm{U}_{k}(F)$ in terms of their $k$-local action $F\le\mathrm{Aut}(B_{d,k})$ satisfying the compatibility condition (C). We envision to add such a library in a future version of this package. In the case $k=1$ of classical Burger-Mozes groups, the compatibility condition (C) is void and so the library would coincide with the library of finite transitive permutation groups <Package>TransGrp</Package>. For example, in the case $(d,k)=(3,1)$ there are only two local actions, corresponding to the two transitive permutation groups of degree $3$, namely $A_{3}$ and $S_{3}$.
+#!<Package>UGALY</Package> provides the means to generate a library of all generalised universal groups $\mathrm{U}_{k}(F)$ in terms of their $k$-local action $F\le\mathrm{Aut}(B_{d,k})$ satisfying the compatibility condition (C). We envision adding such a library in a future version of this package. In the case $k=1$ of classical Burger-Mozes groups, the compatibility condition (C) is void and so the library would coincide with the library of finite transitive permutation groups <Package>TransGrp</Package>. For example, in the case $(d,k)=(3,1)$ there are only two local actions, corresponding to the two transitive permutation groups of degree $3$, namely $A_{3}$ and $S_{3}$.
 
 #!
 #! @BeginExampleSession
@@ -126,7 +126,7 @@
 #! true
 #! @EndExampleSession
 
-#! <Package>UGALY</Package> may also be a useful tool in the context of the Weiss conjecture <Cite Key="Wei78"/>, which in particular states that there are only finitely many conjugacy classes of discrete, vertex-transitive and locally primitive subgroup of $\mathrm{Aut}(T_{d})$. When such a group contains an inversion of order $2$, it can be written as a universal group $\mathrm{U}_{k}(F)$, where $F\le\mathrm{Aut}(B_{d,k})$ satisfies both the compatibility condition (C) and the discreteness condition (D), due to <Cite Key="Tor20" Where="Corollary 4.38"/>. Therefore, <Package>UGALY</Package> can be used to construct explicit examples of groups relevant to the Weiss conjecture. Their structure as well as patterns in their appearance may provide more insight into the conjecture and suggest directions of research. At the very least, <Package>UGALY</Package> provides lower bounds on their numbers. For example, consider the case $d=4$. There are exactly two primitive groups of degree $4$, namely $A_{4}$ and $S_{4}$, which we readily turn into objects of the category <Ref Filt="IsLocalAction" Label="for IsPermGroup"/>.
+#! <Package>UGALY</Package> may also be a useful tool in the context of the Weiss conjecture <Cite Key="Wei78"/>, which in particular states that there are only finitely many conjugacy classes of discrete, vertex-transitive and locally primitive subgroups of $\mathrm{Aut}(T_{d})$. When such a group contains an inversion of order $2$, it can be written as a universal group $\mathrm{U}_{k}(F)$, where $F\le\mathrm{Aut}(B_{d,k})$ satisfies both the compatibility condition (C) and the discreteness condition (D), due to <Cite Key="Tor20" Where="Corollary 4.38"/>. Therefore, <Package>UGALY</Package> can be used to construct explicit examples of groups relevant to the Weiss conjecture. Their structure as well as patterns in their appearance may provide more insight into the conjecture and suggest directions of research. At the very least, <Package>UGALY</Package> provides lower bounds on their numbers. For example, consider the case $d=4$. There are exactly two primitive groups of degree $4$, namely $A_{4}$ and $S_{4}$, which we readily turn into objects of the category <Ref Filt="IsLocalAction" Label="for IsPermGroup"/>.
 
 #!
 #! @BeginExampleSession
@@ -163,7 +163,7 @@
 #! [ true, false, true ]
 #! @EndExampleSession
 
-#! We then find that there are four conjugacy classes of subgroups of $\mathrm{Aut}(B_{3,3})$ that satisfy (C) and project onto $\Pi(S_{3},\mathrm{sgn},\{1\})$ under the natural projection map $\mathrm{Aut}(B_{3,3})\to\mathrm{Aut}(B_{3,2})$. Of these four groups, two also satisy (D) and one is conjugate to $\Gamma_{z}(\Pi(S_{3},\mathrm{sgn},\{1\}))$, which we construct using <Ref Func="LocalActionGamma"/>.
+#! We then find that there are four conjugacy classes of subgroups of $\mathrm{Aut}(B_{3,3})$ that satisfy (C) and project onto $\Pi(S_{3},\mathrm{sgn},\{1\})$ under the natural projection map $\mathrm{Aut}(B_{3,3})\to\mathrm{Aut}(B_{3,2})$. Of these four groups, two also satisfy (D) and one is conjugate to $\Gamma_{z}(\Pi(S_{3},\mathrm{sgn},\{1\}))$, which we construct using <Ref Func="LocalActionGamma"/>.
 
 #! @BeginExampleSession
 #! gap> grps:=ConjugacyClassRepsCompatibleGroupsWithProjection(3,H);; Size(grps);
@@ -186,7 +186,7 @@
 #! [ 1, 1, 8, 28, 256 ]
 #! @EndExampleSession
 
-#! From an educational point of view, we envision that <Package>UGALY</Package> could be used to enhance the learning experience of students in the area of groups acting on trees. The class of generalised universal groups forms an ideal framework for this purpose. For example, to internalise the widely used concept of local actions it may be helpful to take a $2$-local action in the form of an automorphism of $B_{3,2}$, decompose it into its $1$-local actions, and recover the original autmorphism from them: in the example below, we start with a random automorphism <C>aut</C> of $B_{3,2}$. We then compute its $1$-local actions at the center vertex, represented by the address <C>[]</C>, as well as its neighbours <C>[1]</C>, <C>[2]</C> and <C>[3]</C> using <Ref Oper="LocalAction" Label="for r, d, k, aut, addr"/>. Finally, we recover <C>aut</C> from the $1$-local actions at the center's neighbours using <Ref Func="AssembleAutomorphism"/>, which only requires the local actions at the center's neighbours.
+#! From an educational point of view, we envision that <Package>UGALY</Package> could be used to enhance the learning experience of students in the area of groups acting on trees. The class of generalised universal groups forms an ideal framework for this purpose. For example, to internalise the widely used concept of local actions it may be helpful to take a $2$-local action in the form of an automorphism of $B_{3,2}$, decompose it into its $1$-local actions, and recover the original automorphism from them: in the example below, we start with a random automorphism <C>aut</C> of $B_{3,2}$. We then compute its $1$-local actions at the center vertex, represented by the address <C>[]</C>, as well as its neighbours <C>[1]</C>, <C>[2]</C> and <C>[3]</C> using <Ref Oper="LocalAction" Label="for r, d, k, aut, addr"/>. Finally, we recover <C>aut</C> from the $1$-local actions at the center's neighbours using <Ref Func="AssembleAutomorphism"/>, which only requires the local actions at the center's neighbours.
 
 #!
 #! @BeginExampleSession
